@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}">
+<head>
+    <title>Détails de l'Élève</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <a href="/eleves" class="btn btn-outline-secondary mb-3"><i class="fas fa-arrow-left me-2"></i>Retour à la liste</a>
+    
+    <div class="row">
+        <!-- Informations Élève & Dossier -->
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm border-0 border-top border-5 border-primary">
+                <div class="card-body text-center pt-5">
+                    <div class="mb-3">
+                         <div class="avatar bg-light rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                             <i class="fas fa-user fa-3x text-secondary"></i>
+                         </div>
+                    </div>
+                    <h3 class="card-title fw-bold" th:text="${eleve.nom + ' ' + eleve.prenom}">Nom Prénom</h3>
+                    <p class="text-muted" th:text="${eleve.filiere != null ? eleve.filiere.nom : 'Aucune filière'}">Filière</p>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted">ID Élève</span>
+                        <span class="fw-bold" th:text="${eleve.id}">1</span>
+                    </li>
+                    <li class="list-group-item">
+                        <h6 class="text-uppercase text-muted small mb-2">Dossier Administratif</h6>
+                        <div th:if="${eleve.dossierAdministratif != null}">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>N° Inscription:</span>
+                                <span class="badge bg-primary" th:text="${eleve.dossierAdministratif.numeroInscription}">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Date Création:</span>
+                                <span th:text="${eleve.dossierAdministratif.dateCreation}">-</span>
+                            </div>
+                        </div>
+                        <div th:unless="${eleve.dossierAdministratif != null}" class="alert alert-warning py-2 mb-0 small">
+                            <i class="fas fa-exclamation-triangle me-1"></i> Dossier manquant
+                        </div>
+                    </li>
+                </ul>
+                <div class="card-body">
+                    <div class="d-grid">
+                        <a th:href="@{/eleves/edit/{id}(id=${eleve.id})}" class="btn btn-outline-primary">Modifier</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inscriptions aux Cours -->
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                    <h5 class="mb-0"><i class="fas fa-book-open text-warning me-2"></i>Cours Suivis</h5>
+                    <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addCourseModal">
+                        <i class="fas fa-plus me-1"></i> Inscrire à un cours
+                    </button>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Code</th>
+                                <th>Intitulé</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:if="${#lists.isEmpty(eleve.cours)}">
+                                <td colspan="3" class="text-center py-4 text-muted">
+                                    Cet élève n'est inscrit à aucun cours.
+                                </td>
+                            </tr>
+                            <tr th:each="c : ${eleve.cours}">
+                                <td><span class="badge bg-warning text-dark bg-opacity-25 border border-warning" th:text="${c.code}">CODE</span></td>
+                                <td th:text="${c.intitule}">Intitulé du cours</td>
+                                <td class="text-end">
+                                    <a th:href="@{/eleves/{eid}/cours/remove/{cid}(eid=${eleve.id}, cid=${c.id})}" 
+                                       class="btn btn-sm btn-link text-danger"
+                                       onclick="return confirm('Désinscrire cet élève du cours ?')">
+                                       <i class="fas fa-times"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Ajout Cours -->
+<div layout:fragment="modals">
+    <div class="modal fade" id="addCourseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Inscrire à un cours</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form method="post" th:action="@{/eleves/{id}/cours/add(id=${eleve.id})}">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="coursId" class="form-label">Sélectionner un cours</label>
+                            <select class="form-select" id="coursId" name="coursId" required>
+                                <option value="">Choisir...</option>
+                                <option th:each="c : ${allCours}" 
+                                        th:value="${c.id}" 
+                                        th:text="${c.code + ' - ' + c.intitule}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="submit" class="btn btn-primary">Inscrire</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

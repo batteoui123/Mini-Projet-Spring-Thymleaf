@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}">
+<head>
+    <title>Formulaire Cours</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0 text-center" th:text="${cours.id == null ? 'Nouveau Cours' : 'Modifier Cours'}">Cours</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/cours/save}" method="post" th:object="${cours}">
+                        <input type="hidden" th:field="*{id}">
+                        
+                        <div class="mb-3">
+                            <label for="code" class="form-label">Code</label>
+                            <input type="text" class="form-control" id="code" th:field="*{code}" required placeholder="Ex: JAVA">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="intitule" class="form-label">Intitulé</label>
+                            <input type="text" class="form-control" id="intitule" th:field="*{intitule}" required placeholder="Ex: Programmation Java Avancée">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="filiere" class="form-label">Filière</label>
+                            <select class="form-select" id="filiere" name="filiere">
+                                <option value="">Choisir une filière...</option>
+                                <option th:each="f : ${filieres}" 
+                                        th:value="${f.id}" 
+                                        th:text="${f.nom}"
+                                        th:selected="${cours.filiere != null and cours.filiere.id == f.id}">
+                                </option>
+                            </select>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Enregistrer</button>
+                            <a href="/cours" class="btn btn-light">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}">
+<head>
+    <title>Formulaire Élève</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0 text-center" th:text="${eleve.id == null ? 'Nouvel Élève' : 'Modifier Élève'}">Élève</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/eleves/save}" method="post" th:object="${eleve}">
+                        <input type="hidden" th:field="*{id}">
+                        <!-- Preserve dossier if editing -->
+                        <input type="hidden" th:if="*{dossierAdministratif != null}" th:field="*{dossierAdministratif.id}">
+                        
+                        <div class="mb-3">
+                            <label for="nom" class="form-label">Nom</label>
+                            <input type="text" class="form-control" id="nom" th:field="*{nom}" required placeholder="Ex: DOE">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="prenom" class="form-label">Prénom</label>
+                            <input type="text" class="form-control" id="prenom" th:field="*{prenom}" required placeholder="Ex: John">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="filiere" class="form-label">Filière</label>
+                            <select class="form-select" id="filiere" name="filiere">
+                                <option value="">Choisir une filière...</option>
+                                <option th:each="f : ${filieres}" 
+                                        th:value="${f.id}" 
+                                        th:text="${f.nom}"
+                                        th:selected="${eleve.filiere != null and eleve.filiere.id == f.id}">
+                                </option>
+                            </select>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Enregistrer</button>
+                            <a href="/eleves" class="btn btn-light">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

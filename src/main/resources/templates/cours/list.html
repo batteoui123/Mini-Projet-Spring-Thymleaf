@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}">
+<head>
+    <title>Liste des Cours</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-book text-warning me-2"></i>Liste des Cours</h2>
+        <a href="/cours/new" class="btn btn-primary"><i class="fas fa-plus me-2"></i>Nouveau Cours</a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" action="/cours" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="filiereFilter" class="col-form-label">Filtrer par Filière:</label>
+                </div>
+                <div class="col-auto">
+                    <select class="form-select" id="filiereFilter" name="filiereId" onchange="this.form.submit()">
+                        <option value="">Toutes les filières</option>
+                        <option th:each="f : ${filieres}" 
+                                th:value="${f.id}" 
+                                th:text="${f.nom}" 
+                                th:selected="${f.id == selectedFiliereId}"></option>
+                    </select>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Code</th>
+                        <th>Intitulé</th>
+                        <th>Filière</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${coursList}">
+                        <td th:text="${c.id}">1</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-25 border border-warning" th:text="${c.code}">JAVA</span></td>
+                        <td th:text="${c.intitule}">Java Programming</td>
+                        <td>
+                            <span th:if="${c.filiere != null}" class="badge bg-secondary" th:text="${c.filiere.code}">INFO</span>
+                            <span th:unless="${c.filiere != null}" class="text-muted">-</span>
+                        </td>
+                        <td class="text-end">
+                            <a th:href="@{/cours/edit/{id}(id=${c.id})}" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a>
+                            <a th:href="@{/cours/delete/{id}(id=${c.id})}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer ce cours ?')"><i class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

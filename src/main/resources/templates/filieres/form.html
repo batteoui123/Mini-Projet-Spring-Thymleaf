@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}">
+<head>
+    <title>Formulaire Filière</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0 text-center" th:text="${filiere.id == null ? 'Nouvelle Filière' : 'Modifier Filière'}">Filière</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/filieres/save}" method="post" th:object="${filiere}">
+                        <input type="hidden" th:field="*{id}">
+                        
+                        <div class="mb-3">
+                            <label for="code" class="form-label">Code</label>
+                            <input type="text" class="form-control" id="code" th:field="*{code}" required placeholder="Ex: INFO">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="nom" class="form-label">Nom de la Filière</label>
+                            <input type="text" class="form-control" id="nom" th:field="*{nom}" required placeholder="Ex: Génie Informatique">
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Enregistrer</button>
+                            <a href="/filieres" class="btn btn-light">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

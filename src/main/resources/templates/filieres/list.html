@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}">
+<head>
+    <title>Liste des Filières</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-layer-group text-primary me-2"></i>Liste des Filières</h2>
+        <a href="/filieres/new" class="btn btn-primary"><i class="fas fa-plus me-2"></i>Nouvelle Filière</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Code</th>
+                        <th>Nom</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="f : ${filieres}">
+                        <td th:text="${f.id}">1</td>
+                        <td><span class="badge bg-light text-dark border" th:text="${f.code}">INFO</span></td>
+                        <td th:text="${f.nom}">Informatique</td>
+                        <td class="text-end">
+                            <a th:href="@{/filieres/edit/{id}(id=${f.id})}" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a>
+                            <a th:href="@{/filieres/delete/{id}(id=${f.id})}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer cette filière ?')"><i class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
